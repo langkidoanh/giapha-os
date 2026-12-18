@@ -24,6 +24,7 @@ import { useI18n } from '@/lib/i18n/useI18n'
 import { authErrorKey } from '@/utils/authErrors'
 import { oauthRedirectTo, safeNextPath } from '@/utils/safeNextPath'
 import { createClient } from '@/utils/supabase/client'
+import { ssoProviders, type SsoProvider } from '@/utils/supabase/env'
 
 export default function LoginPage() {
   const { t } = useI18n()
@@ -49,10 +50,10 @@ export default function LoginPage() {
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
   const [confirmPassword, setConfirmPassword] = useState('')
   const [ssoError, setSsoError] = useState(false)
-  // Fail closed: SSO is hidden until the deployment explicitly enables it.
-  const ssoDisabled = process.env.NEXT_PUBLIC_DISABLE_SSO !== 'false'
+  const providers = ssoProviders()
+  const ssoDisabled = providers.length === 0
 
-  const handleOAuthLogin = async (provider: 'google' | 'facebook') => {
+  const handleOAuthLogin = async (provider: SsoProvider) => {
     if (isDemo) {
       setError(t('demoOAuthNotice'))
       return
@@ -285,7 +286,11 @@ export default function LoginPage() {
               <AuthSubmitButton loading={loading} isLogin={isLogin} />
 
               {!ssoDisabled && (
-                <SsoButtons loading={loading} onOAuth={handleOAuthLogin} />
+                <SsoButtons
+                  providers={providers}
+                  loading={loading}
+                  onOAuth={handleOAuthLogin}
+                />
               )}
 
               <AuthModeToggle

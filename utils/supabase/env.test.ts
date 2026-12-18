@@ -2,11 +2,14 @@ import { afterEach, describe, expect, test } from 'bun:test'
 
 import {
   databaseUrl,
+  ssoProviders,
   supabasePublishableKey,
   supabaseSecretKey
 } from '@/utils/supabase/env'
 
 const NAMES = [
+  'NEXT_PUBLIC_DISABLE_SSO',
+  'NEXT_PUBLIC_SSO_PROVIDERS',
   'NEXT_PUBLIC_SUPABASE_URL',
   'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY',
   'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY',
@@ -30,6 +33,26 @@ function clear() {
 }
 
 describe('Supabase settings', () => {
+  test('SSO requires explicit activation even with a provider list', () => {
+    clear()
+    process.env.NEXT_PUBLIC_SSO_PROVIDERS = 'google'
+    expect(ssoProviders()).toEqual([])
+    process.env.NEXT_PUBLIC_DISABLE_SSO = 'true'
+    expect(ssoProviders()).toEqual([])
+    process.env.NEXT_PUBLIC_DISABLE_SSO = 'false'
+    expect(ssoProviders()).toEqual(['google'])
+  })
+
+  test('preserves both buttons by default and filters unsupported providers', () => {
+    clear()
+    process.env.NEXT_PUBLIC_DISABLE_SSO = 'false'
+    expect(ssoProviders()).toEqual(['google', 'facebook'])
+    process.env.NEXT_PUBLIC_SSO_PROVIDERS = ' Facebook,facebook, unknown '
+    expect(ssoProviders()).toEqual(['facebook'])
+    process.env.NEXT_PUBLIC_SSO_PROVIDERS = 'unknown'
+    expect(ssoProviders()).toEqual([])
+  })
+
   test('the documented names win', () => {
     clear()
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY = 'documented'

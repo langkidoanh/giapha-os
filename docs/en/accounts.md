@@ -34,6 +34,8 @@ The login screen supports Google and Facebook through Supabase Auth. To enable t
    `https://<other-domain>/**`
    The callback carries the page to open (`/auth/callback?next=…`, when someone signs in from a shared member link), so an exact `https://<domain>/auth/callback` entry does not match; when nothing matches, Supabase sends the user to the Site URL instead of that page.
 
+To show only **Continue with Google** for both sign-up and sign-in, set `NEXT_PUBLIC_DISABLE_SSO=false` and `NEXT_PUBLIC_SSO_PROVIDERS=google`, then rebuild. With SSO enabled, set `NEXT_PUBLIC_SSO_PROVIDERS=facebook` for Facebook alone or leave this variable blank to show both.
+
 Accounts registered through SSO are also created as **pending admin approval**, just like email registrations. See the official guides for [Google](https://supabase.com/docs/guides/auth/social-login/auth-google) and [Facebook](https://supabase.com/docs/guides/auth/social-login/auth-facebook).
 
 If SSO is not configured, set `NEXT_PUBLIC_DISABLE_SSO=true` in Vercel and deploy again. If the variable is omitted, the application also hides SSO by default to avoid displaying an unavailable feature. Users will then see a notice with a link to this guide. Because this is a `NEXT_PUBLIC_*` variable, you must rebuild and redeploy after changing it.

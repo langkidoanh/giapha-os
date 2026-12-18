@@ -34,6 +34,8 @@ Màn hình đăng nhập đã hỗ trợ Google và Facebook thông qua Supabase
    `https://<domain-khac>/**`
    Callback mang theo trang cần mở (`/auth/callback?next=…`, khi người dùng đăng nhập từ link thành viên được chia sẻ), nên mục chính xác `https://<domain>/auth/callback` không khớp; khi không khớp, Supabase đưa người dùng về Site URL thay vì trang đó.
 
+Để chỉ hiện nút **Tiếp tục với Google** khi đăng ký và đăng nhập, đặt `NEXT_PUBLIC_DISABLE_SSO=false` và `NEXT_PUBLIC_SSO_PROVIDERS=google` rồi build lại. Nếu đã bật SSO, đặt `NEXT_PUBLIC_SSO_PROVIDERS=facebook` để chỉ hiện Facebook hoặc bỏ trống biến này để hiện cả hai.
+
 Tài khoản đăng ký bằng SSO cũng được tạo ở trạng thái **chờ admin duyệt**, giống đăng ký bằng email. Xem thêm hướng dẫn chính thức cho [Google](https://supabase.com/docs/guides/auth/social-login/auth-google) và [Facebook](https://supabase.com/docs/guides/auth/social-login/auth-facebook).
 
 Nếu chưa cấu hình SSO, đặt `NEXT_PUBLIC_DISABLE_SSO=true` trong biến môi trường của Vercel rồi deploy lại. Nếu không khai báo biến này, ứng dụng cũng mặc định ẩn SSO để tránh hiển thị chức năng chưa sẵn sàng. Khi đó người dùng sẽ thấy thông báo kèm link tới phần hướng dẫn này. Vì đây là biến `NEXT_PUBLIC_*`, cần build/deploy lại sau khi thay đổi.

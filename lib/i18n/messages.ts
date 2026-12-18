@@ -519,6 +519,7 @@ export const messages = {
     loading: 'Đang xử lý...',
     createAccount: 'Tạo tài khoản',
     or: 'Hoặc',
+    continueWithProvider: 'Tiếp tục với {provider}',
     ssoDisabled: 'Đăng nhập bằng Google/Facebook hiện chưa được bật.',
     ssoError:
       'SSO chưa được cấu hình đầy đủ. Vui lòng liên hệ quản trị viên hoặc xem hướng dẫn.',
@@ -1934,6 +1935,7 @@ export const messages = {
     loading: 'Processing...',
     createAccount: 'Create account',
     or: 'Or',
+    continueWithProvider: 'Continue with {provider}',
     ssoDisabled: 'Google/Facebook sign-in is not currently enabled.',
     ssoError:
       'SSO is not fully configured. Please contact an administrator or view the setup guide.',

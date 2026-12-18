@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 import AdminUserRow from '@/components/admin/AdminUserRow'
+import SsoButtons from '@/components/auth/SsoButtons'
 import { TreeExpandToggle } from '@/components/FamilyTreeNodeRenderer'
 import { ExpandToggle } from '@/components/MindmapNode'
 import { MindmapExpandControls } from '@/components/MindmapToolbar'
@@ -58,6 +59,29 @@ function expectNamedButtons(html: string, count: number) {
   }
   return found
 }
+
+describe('social sign-in buttons', () => {
+  test('Google alone is available without submitting the email form', () => {
+    const google = (
+      <SsoButtons providers={['google']} loading={false} onOAuth={noop} />
+    )
+    expect(expectNamedButtons(render(google), 1)[0].text).toBe(
+      'Tiếp tục với Google'
+    )
+    expect(expectNamedButtons(render(google, 'en'), 1)[0].text).toBe(
+      'Continue with Google'
+    )
+  })
+
+  test('both buttons keep their original names and respect loading', () => {
+    const html = render(
+      <SsoButtons providers={['google', 'facebook']} loading onOAuth={noop} />
+    )
+    const found = expectNamedButtons(html, 2)
+    expect(found.map((button) => button.text)).toEqual(['Google', 'Facebook'])
+    for (const button of found) expect(button.attrs).toContain('disabled')
+  })
+})
 
 describe('tree toolbar controls', () => {
   test('every button has a name and does not submit forms', () => {

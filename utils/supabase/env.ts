@@ -17,6 +17,18 @@ export function supabasePublishableKey(): string | undefined {
   )
 }
 
+const supportedProviders = ['google', 'facebook'] as const
+export type SsoProvider = (typeof supportedProviders)[number]
+
+export function ssoProviders(): SsoProvider[] {
+  if (process.env.NEXT_PUBLIC_DISABLE_SSO !== 'false') return []
+  // Existing installations enabled both providers with the single switch.
+  const setting = process.env.NEXT_PUBLIC_SSO_PROVIDERS?.trim()
+  if (!setting) return [...supportedProviders]
+  const enabled = setting.toLowerCase().split(/\s*,\s*/)
+  return supportedProviders.filter((provider) => enabled.includes(provider))
+}
+
 /** Server only. */
 export function supabaseSecretKey(): string | undefined {
   return (
