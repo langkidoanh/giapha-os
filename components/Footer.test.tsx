@@ -24,6 +24,13 @@ function render(locale: 'vi' | 'en') {
 }
 
 describe('Footer credit', () => {
+  test('links directly to the public privacy notice in both languages', () => {
+    for (const locale of ['vi', 'en'] as const) {
+      expect(render(locale)).toContain('href="/about#privacy"')
+      expect(render(locale)).toContain(messages[locale].privacyTitle)
+    }
+  })
+
   test('is translated between the two links', () => {
     expect(render('vi')).toContain('</a>bởi<a')
     expect(render('en')).toContain('</a>by<a')

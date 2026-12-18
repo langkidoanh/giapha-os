@@ -50,7 +50,9 @@ export default function AboutContent({ siteName }: AboutContentProps) {
                 <div className='rounded-xl bg-rose-50 p-2.5 text-rose-600'>
                   <ShieldAlert className='size-5' />
                 </div>
-                <h2 className='text-xl font-semibold text-stone-900'>
+                <h2
+                  id='privacy'
+                  className='text-xl font-semibold text-stone-900'>
                   {t('privacyTitle')}
                 </h2>
               </div>
@@ -62,25 +64,27 @@ export default function AboutContent({ siteName }: AboutContentProps) {
 
                 <ul className='list-disc space-y-4 pl-5 text-stone-600'>
                   <li>
-                    <strong className='text-stone-800'>
+                    <strong className='block font-medium text-stone-800'>
                       {t('selfHostedTitle')}
-                    </strong>{' '}
+                    </strong>
                     {t('selfHostedText')}
                   </li>
                   <li>
-                    <strong className='text-stone-800'>
-                      {t('noDataTitle')}
-                    </strong>{' '}
-                    {t('noDataText')}
+                    <strong className='block font-medium text-stone-800'>
+                      {t('signInDataTitle')}
+                    </strong>
+                    {t('signInDataText')}
                   </li>
                   <li>
-                    <strong className='text-stone-800'>
+                    <strong className='block font-medium text-stone-800'>
                       {t('dataControlTitle')}
-                    </strong>{' '}
+                    </strong>
                     {t('dataControlText')}
                   </li>
                   <li>
-                    <strong className='text-stone-800'>{t('demoTitle')}</strong>{' '}
+                    <strong className='block font-medium text-stone-800'>
+                      {t('demoTitle')}
+                    </strong>
                     {t('demoText')}
                   </li>
                 </ul>

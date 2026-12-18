@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 import { useI18n } from '@/lib/i18n/useI18n'
 
 export interface FooterProps {
@@ -22,7 +24,7 @@ export default function Footer({
             {t('footerDisclaimer')}
           </p>
         )}
-        <p className='flex items-center justify-center gap-2 opacity-80 transition-opacity hover:opacity-100'>
+        <p className='flex flex-wrap items-center justify-center gap-2 opacity-80 transition-opacity hover:opacity-100'>
           <a
             href='https://github.com/homielab/giapha-os'
             target='_blank'
@@ -49,6 +51,11 @@ export default function Footer({
             className='inline-flex items-center gap-1.5 font-medium text-green-600 transition-colors hover:text-amber-700'>
             HomieLab
           </a>
+          <Link
+            href='/about#privacy'
+            className='border-l border-stone-200 pl-2 font-medium text-stone-600 hover:text-amber-700'>
+            {t('privacyTitle')}
+          </Link>
         </p>
       </div>
     </footer>

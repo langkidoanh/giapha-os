@@ -550,19 +550,19 @@ export const messages = {
     aboutTitle: 'Giới thiệu dự án',
     aboutDescription:
       '{siteName} là một giải pháp mã nguồn mở được thiết kế giúp các dòng họ, gia đình tự xây dựng và quản lý cây phả hệ của riêng mình. Dự án giúp bảo tồn và truyền đạt lại thông tin cội nguồn một cách trực quan, hiện đại, và đặc biệt là an toàn.',
-    privacyTitle: 'Tuyên bố từ chối trách nhiệm & Quyền riêng tư',
+    privacyTitle: 'Quyền riêng tư',
     sourceOnly:
       'Dự án này chỉ cung cấp mã nguồn (source code). Không có bất kỳ dữ liệu cá nhân nào được thu thập hay lưu trữ bởi tác giả.',
-    selfHostedTitle: 'Tự lưu trữ hoàn toàn (Self-hosted):',
+    selfHostedTitle: 'Nơi lưu dữ liệu',
     selfHostedText:
-      'Khi bạn triển khai ứng dụng, toàn bộ dữ liệu gia phả được lưu trữ trong tài khoản Supabase của chính bạn. Tác giả dự án không có quyền truy cập vào database đó.',
-    noDataTitle: 'Không thu thập dữ liệu:',
-    noDataText:
-      'Không có analytics, tracking, telemetry hay bất kỳ hình thức thu thập thông tin người dùng nào được tích hợp trong mã nguồn.',
-    dataControlTitle: 'Bạn kiểm soát dữ liệu của bạn:',
+      'Quản trị viên của gia phả quản lý tài khoản và dữ liệu gia đình trên Supabase. Người đăng ký mới cần được duyệt trước khi xem cây.',
+    signInDataTitle: 'Đăng nhập bằng Google',
+    signInDataText:
+      'Khi bạn đồng ý, Google chia sẻ tên, ảnh hồ sơ và địa chỉ email với Supabase Auth. Dịch vụ lưu thông tin này để nhận diện bạn, tạo hoặc liên kết tài khoản và xác thực khi đăng nhập. Quản trị viên xem email để duyệt quyền truy cập.',
+    dataControlTitle: 'Quản lý tài khoản',
     dataControlText:
-      'Mọi dữ liệu gia đình và thông tin thành viên nằm hoàn toàn trong cơ sở dữ liệu Supabase mà bạn tạo và quản lý. Bạn có thể xóa, xuất hoặc di chuyển dữ liệu bất cứ lúc nào.',
-    demoTitle: 'Demo công khai:',
+      'Bạn có thể ngắt kết nối trong phần bảo mật của Tài khoản Google. Để xóa tài khoản gia phả hoặc chỉnh sửa thông tin trong cây, hãy liên hệ quản trị viên của gia đình. Việc ngắt kết nối Google không tự xóa dữ liệu đã lưu.',
+    demoTitle: 'Demo công khai',
     demoText:
       'Trang demo sử dụng dữ liệu mẫu hư cấu, không chứa thông tin của người thật. Không nên nhập thông tin cá nhân thật vào trang demo.',
     contactTitle: 'Liên hệ & Góp ý',
@@ -1965,19 +1965,19 @@ export const messages = {
     aboutTitle: 'About the project',
     aboutDescription:
       '{siteName} is an open-source solution that helps families build and manage their own family tree. It preserves and presents family history in a visual, modern, and secure way.',
-    privacyTitle: 'Disclaimer & privacy',
+    privacyTitle: 'Privacy',
     sourceOnly:
       'This project provides source code only. The author does not collect or store any personal data.',
-    selfHostedTitle: 'Fully self-hosted:',
+    selfHostedTitle: 'Storage and access',
     selfHostedText:
-      'When you deploy the application, all family tree data is stored in your own Supabase account. The project author has no access to that database.',
-    noDataTitle: 'No data collection:',
-    noDataText:
-      'The source code includes no analytics, tracking, telemetry, or other form of user data collection.',
-    dataControlTitle: 'You control your data:',
+      'Your family administrator manages accounts and family tree data in Supabase. New users need approval to view the tree.',
+    signInDataTitle: 'Google sign-in',
+    signInDataText:
+      'With your permission, Google shares your name, profile picture and email address with Supabase Auth. It stores these details to identify you, create or link your account and authenticate your sign-ins. Administrators see your email when reviewing access requests.',
+    dataControlTitle: 'Managing your account',
     dataControlText:
-      'All family data and member information stays in the Supabase database you create and manage. You can delete, export, or move it at any time.',
-    demoTitle: 'Public demo:',
+      'You can disconnect the app in your Google Account security settings. Contact your family administrator to delete your genealogy account or correct information in the tree. Disconnecting Google leaves previously stored data in place.',
+    demoTitle: 'Public demo',
     demoText:
       'The demo uses fictional sample data and contains no real-person information. Do not enter real personal information on the demo site.',
     contactTitle: 'Contact & feedback',
