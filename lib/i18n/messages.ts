@@ -1,3 +1,5 @@
+import config from '@/app/config'
+
 import { globalErrorMessages } from './globalErrorMessages'
 import {
   interpolate,
@@ -486,7 +488,6 @@ export const messages = {
     logout: 'Đăng xuất',
     processing: 'Đang xử lý...',
     back: 'Quay lại',
-    footerBy: 'bởi',
     footerDisclaimer:
       'Nội dung có thể thiếu sót. Vui lòng đóng góp để gia phả chính xác hơn.',
     pendingTitle: 'Tài khoản chờ duyệt',
@@ -524,8 +525,7 @@ export const messages = {
     ssoError:
       'SSO chưa được cấu hình đầy đủ. Vui lòng liên hệ quản trị viên hoặc xem hướng dẫn.',
     ssoGuide: 'Xem hướng dẫn cấu hình SSO',
-    ssoGuideUrl:
-      'https://github.com/homielab/giapha-os/blob/main/docs/vi/tai-khoan.md#đăng-nhập-bằng-google-và-facebook',
+    ssoGuideUrl: `${config.docsUrl}/vi/tai-khoan.md#đăng-nhập-bằng-google-và-facebook`,
     sourceCodeLabel: 'Mã nguồn',
     noAccount: 'Chưa có tài khoản? Đăng ký ngay',
     hasAccount: 'Đã có tài khoản? Đăng nhập',
@@ -551,8 +551,6 @@ export const messages = {
     aboutDescription:
       '{siteName} là một giải pháp mã nguồn mở được thiết kế giúp các dòng họ, gia đình tự xây dựng và quản lý cây phả hệ của riêng mình. Dự án giúp bảo tồn và truyền đạt lại thông tin cội nguồn một cách trực quan, hiện đại, và đặc biệt là an toàn.',
     privacyTitle: 'Quyền riêng tư',
-    sourceOnly:
-      'Dự án này chỉ cung cấp mã nguồn (source code). Không có bất kỳ dữ liệu cá nhân nào được thu thập hay lưu trữ bởi tác giả.',
     selfHostedTitle: 'Nơi lưu dữ liệu',
     selfHostedText:
       'Quản trị viên của gia phả quản lý tài khoản và dữ liệu gia đình trên Supabase. Người đăng ký mới cần được duyệt trước khi xem cây.',
@@ -565,9 +563,6 @@ export const messages = {
     demoTitle: 'Demo công khai',
     demoText:
       'Trang demo sử dụng dữ liệu mẫu hư cấu, không chứa thông tin của người thật. Không nên nhập thông tin cá nhân thật vào trang demo.',
-    contactTitle: 'Liên hệ & Góp ý',
-    contactText:
-      'Nếu bạn có thắc mắc, đề xuất tính năng hoặc muốn báo lỗi khi sử dụng phần mềm, vui lòng gửi email về địa chỉ:',
     show: 'Hiển thị',
     display: 'HIỂN THỊ',
     minimal: 'Tối giản',
@@ -1902,7 +1897,6 @@ export const messages = {
     logout: 'Log out',
     processing: 'Processing...',
     back: 'Back',
-    footerBy: 'by',
     footerDisclaimer:
       'Content may contain omissions. Please contribute to make the family tree more accurate.',
     pendingTitle: 'Account pending approval',
@@ -1940,8 +1934,7 @@ export const messages = {
     ssoError:
       'SSO is not fully configured. Please contact an administrator or view the setup guide.',
     ssoGuide: 'View the SSO setup guide',
-    ssoGuideUrl:
-      'https://github.com/homielab/giapha-os/blob/main/docs/en/accounts.md#sign-in-with-google-and-facebook',
+    ssoGuideUrl: `${config.docsUrl}/en/accounts.md#sign-in-with-google-and-facebook`,
     sourceCodeLabel: 'Source code',
     noAccount: "Don't have an account? Sign up now",
     hasAccount: 'Already have an account? Log in',
@@ -1966,8 +1959,6 @@ export const messages = {
     aboutDescription:
       '{siteName} is an open-source solution that helps families build and manage their own family tree. It preserves and presents family history in a visual, modern, and secure way.',
     privacyTitle: 'Privacy',
-    sourceOnly:
-      'This project provides source code only. The author does not collect or store any personal data.',
     selfHostedTitle: 'Storage and access',
     selfHostedText:
       'Your family administrator manages accounts and family tree data in Supabase. New users need approval to view the tree.',
@@ -1980,9 +1971,6 @@ export const messages = {
     demoTitle: 'Public demo',
     demoText:
       'The demo uses fictional sample data and contains no real-person information. Do not enter real personal information on the demo site.',
-    contactTitle: 'Contact & feedback',
-    contactText:
-      'For questions, feature suggestions, or bug reports, please email:',
     show: 'Show',
     display: 'DISPLAY',
     minimal: 'Minimal',

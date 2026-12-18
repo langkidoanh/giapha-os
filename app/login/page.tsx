@@ -38,8 +38,8 @@ export default function LoginPage() {
   // Until the user types, the demo site shows the demo account.
   const [emailInput, setEmail] = useState<string | null>(null)
   const [passwordInput, setPassword] = useState<string | null>(null)
-  const email = emailInput ?? (isDemo ? 'giaphaos@homielab.com' : '')
-  const password = passwordInput ?? (isDemo ? 'giaphaos' : '')
+  const email = emailInput ?? (isDemo ? config.exampleEmail : '')
+  const password = passwordInput ?? (isDemo ? config.examplePassword : '')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 

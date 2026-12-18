@@ -1,7 +1,7 @@
 'use client'
 
 import { m } from 'framer-motion'
-import { ArrowLeft, Info, Mail, ShieldAlert } from 'lucide-react'
+import { ArrowLeft, Info, ShieldAlert } from 'lucide-react'
 import Link from 'next/link'
 
 import Footer from '@/components/Footer'
@@ -58,10 +58,6 @@ export default function AboutContent({ siteName }: AboutContentProps) {
               </div>
 
               <div className='rounded-2xl border border-stone-200/60 bg-stone-50 p-6 text-sm leading-relaxed'>
-                <p className='mb-4 inline-block rounded-lg border border-stone-200 bg-white px-3 py-2 font-medium text-stone-800'>
-                  {t('sourceOnly')}
-                </p>
-
                 <ul className='list-disc space-y-4 pl-5 text-stone-600'>
                   <li>
                     <strong className='block font-medium text-stone-800'>
@@ -89,25 +85,6 @@ export default function AboutContent({ siteName }: AboutContentProps) {
                   </li>
                 </ul>
               </div>
-
-              <div className='mt-8 mb-4 flex items-center gap-3 border-t border-stone-100 pt-8'>
-                <div className='rounded-xl bg-blue-50 p-2.5 text-blue-600'>
-                  <Mail className='size-5' />
-                </div>
-                <h2 className='text-xl font-semibold text-stone-900'>
-                  {t('contactTitle')}
-                </h2>
-              </div>
-
-              <p className='mb-8 text-sm leading-relaxed text-stone-600'>
-                {t('contactText')}
-                {` `}
-                <a
-                  href='mailto:giaphaos@homielab.com'
-                  className='mt-2 inline-flex items-center gap-1.5 font-medium text-amber-700 transition-colors hover:text-amber-600'>
-                  giaphaos@homielab.com
-                </a>
-              </p>
             </div>
           </div>
         </m.div>

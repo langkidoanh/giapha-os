@@ -6,7 +6,8 @@ const config = {
   shortName: process.env.SHORT_NAME?.trim() || 'Gia Phả',
   exampleEmail: process.env.EXAMPLE_EMAIL || '',
   examplePassword: process.env.EXAMPLE_PASSWORD || '',
-  demoDomain: process.env.DEMO_DOMAIN || 'giapha-os.homielab.com',
+  demoDomain: process.env.DEMO_DOMAIN || '',
+  docsUrl: 'https://github.com/langkidoanh/giapha-os/blob/main/docs',
   siteUrl: getSiteUrl()
 }
 

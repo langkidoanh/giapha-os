@@ -5,16 +5,18 @@ import path from 'node:path'
 
 import postgres from 'postgres'
 
+import config from '@/app/config'
 import { getServerTranslations } from '@/lib/i18n/server'
 import packageJson from '@/package.json'
 import { databaseUrl as readDatabaseUrl } from '@/utils/supabase/env'
 import { getIsAdmin } from '@/utils/supabase/queries'
 import { compareVersions, parseVersion } from '@/utils/version'
 
+// Compare releases with upstream, but link users to this fork’s guides.
 const SOURCE_REPOSITORY = 'homielab/giapha-os'
 const SOURCE_BRANCH = 'main'
-const SOURCE_README_URL = `https://github.com/${SOURCE_REPOSITORY}/blob/${SOURCE_BRANCH}/docs/vi/nang-cap.md#hướng-dẫn-cập-nhật-source-code`
-const SOURCE_README_EN_URL = `https://github.com/${SOURCE_REPOSITORY}/blob/${SOURCE_BRANCH}/docs/en/upgrade.md#source-code-updates`
+const SOURCE_README_URL = `${config.docsUrl}/vi/nang-cap.md#hướng-dẫn-cập-nhật-source-code`
+const SOURCE_README_EN_URL = `${config.docsUrl}/en/upgrade.md#source-code-updates`
 const SOURCE_PACKAGE_URL = `https://raw.githubusercontent.com/${SOURCE_REPOSITORY}/${SOURCE_BRANCH}/package.json`
 
 interface MigrationDefinition {
